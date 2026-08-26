@@ -57,9 +57,27 @@ h1{font-size:clamp(42px,7vw,76px);line-height:1.04;margin:12px 0 20px}
 }
 .phone-card h3{margin:0 0 10px}
 .phone{
-  font-size:28px;font-weight:900;color:var(--accent);margin:8px 0 18px
+  font-size:28px;font-weight:900;color:var(--accent);margin:8px 0 10px
 }
+.alt-phone{
+  font-size:20px;font-weight:700;margin:0 0 18px
+}
+.alt-phone a{color:var(--accent2)}
 .badges{display:flex;flex-wrap:wrap;gap:10px}
+.contact-list{display:grid;gap:10px;margin-top:16px}
+.contact-item{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  background:rgba(16,28,47,.7);border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;font-size:14px;color:var(--muted)
+}
+.contact-item a{color:var(--accent);font-weight:700}
+.contact-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+@media(max-width:820px){
+  .hero-grid,.grid3,.contact-box{grid-template-columns:1fr}
+  .navlinks a:not(.btn){display:none}
+  .hero{padding-top:64px}
+  .contact-actions{width:100%}
+}
 .badge{
   padding:8px 12px;border:1px solid var(--line);border-radius:999px;
   font-size:13px;color:var(--muted)
@@ -72,6 +90,12 @@ section{padding:72px 0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 
 
+
+.support{
+  border-top: 1px;
+
+  padding: 15px 0;
+}
 
 .card{
   background:var(--card);border:1px solid var(--line);
