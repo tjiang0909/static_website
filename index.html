@@ -51,18 +51,19 @@
     <section id="games" class="games-block">
       <div class="container">
         <div class="section-head">
-          <h2>Featured picks</h2>
+          <h2>Featured Platforms</h2>
           <p>Popular options for players looking for easy access and a smooth experience.</p>
         </div>
 
         <div class="grid3">
           <article class="card product-card">
-            <img class="game-image" src="static/golden_dragon.png" alt="Golden Dragon game artwork">
+            <img class="game-image" src="static/gd.jpg" alt="Golden Dragon plat artwork" tabindex="0" role="button" aria-label="View full-size Golden Dragon artwork">
             <div class="game-title">Golden Dragon</div>
             <p>Explore a polished game experience with easy access and a classic feel.</p>
           </article>
 
           <article class="card product-card">
+            <img class="game-image" src="static/river.jpg" alt="RiverSweep plat artwork" tabindex="0" role="button" aria-label="View full-size RiverSweep artwork">
             <div class="game-title">RiverSweep</div>
             <p>Check out a simple, engaging option and see what’s currently available.</p>
           </article>
@@ -73,9 +74,7 @@
           </article>
         </div>
 
-        <div class="note">
-          Golden Dragon, RiverSweep, and other product names may be trademarks of their respective owners. Green Turtle Online Games is not claiming ownership of third-party marks.
-        </div>
+
       </div>
     </section>
 
@@ -114,5 +113,51 @@
       </div>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" aria-label="Close full-size image">&times;</button>
+    <img class="lightbox-image" id="lightbox-image" src="" alt="">
+  </div>
+
+  <script>
+    (function () {
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImage = document.getElementById('lightbox-image');
+      var closeBtn = lightbox.querySelector('.lightbox-close');
+      var triggers = document.querySelectorAll('.game-image');
+
+      function openLightbox(img) {
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightboxImage.src = '';
+        document.body.style.overflow = '';
+      }
+
+      triggers.forEach(function (img) {
+        img.addEventListener('click', function () { openLightbox(img); });
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(img);
+          }
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+      });
+    })();
+  </script>
 </body>
 </html>
